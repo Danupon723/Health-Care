@@ -14,7 +14,7 @@
 
 ## รันบนเครื่อง
 
-ต้องมี Node.js 20 ขึ้นไป
+ต้องมี Node.js 22 ขึ้นไป
 
 ```bash
 npm install
@@ -22,6 +22,20 @@ npm run dev
 ```
 
 แล้วเปิด http://localhost:3000
+
+ถ้ายังไม่ได้ใส่ค่า Firebase เว็บจะทำงานใน **โหมดทดลอง** (เก็บข้อมูลในเบราว์เซอร์) สมัครด้วยอีเมล `admin@demo.local` จะได้สิทธิ์แอดมินเพื่อลองหน้าจัดการเมนู
+
+## ไฟล์ตั้งค่า Firebase (เตรียมไว้สำหรับ deploy)
+
+| ไฟล์ | ใช้ทำอะไร |
+| --- | --- |
+| [`.env.example`](.env.example) | ค่าที่ต้องใส่ใน `.env.local` และใน Vercel (คัดลอกจาก Firebase console > Project settings > Your apps) |
+| [`firestore.rules`](firestore.rules) | ทุกคนอ่านได้เฉพาะเมนูที่เผยแพร่แล้ว, แอดมินแก้เมนูได้, ข้อมูล BMI และประวัติออกกำลังกายเจ้าของบัญชีเท่านั้นที่เห็น |
+| [`storage.rules`](storage.rules) | ทุกคนดูรูปเมนูได้, แอดมินเท่านั้นที่อัปโหลดได้ (รูปไม่เกิน 5 MB) |
+| [`firebase.json`](firebase.json) | ให้ `firebase deploy --only firestore:rules,storage` รู้ว่าใช้ไฟล์ไหน |
+| [`scripts/set-admin.mjs`](scripts/set-admin.mjs) | ตั้งสิทธิ์แอดมินให้บัญชี (รันบนเครื่องตัวเองด้วย service account key ห้าม commit key) |
+
+หลังตั้ง Firebase เสร็จ ให้แอดมินเข้าหน้า "จัดการเมนู" แล้วกด "นำเข้าเมนูเริ่มต้น" เพื่อใส่ 40 เมนูลงฐานข้อมูล
 
 ## ลิงก์
 

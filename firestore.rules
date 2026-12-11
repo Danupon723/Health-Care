@@ -1,0 +1,37 @@
+rules_version = '2';
+// กฎความปลอดภัย Firestore ของเว็บ กินดี ฟิตดี
+// - เมนูอาหาร (dishes): ทุกคนอ่านได้เฉพาะที่เผยแพร่แล้ว, แอดมินอ่าน/เขียนได้ทั้งหมด
+// - ข้อมูลส่วนตัว (users/{uid}/...): เจ้าของบัญชีเท่านั้น
+// แอดมิน = ผู้ใช้ที่มี custom claim admin: true (ตั้งด้วย scripts/set-admin.js)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    match /dishes/{dishId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.published is bool;
+      allow delete: if isAdmin();
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /{sub}/{entryId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && sub in ["bmi", "workouts"] && request.resource.data.size() <= 40;
+        allow update: if false;
+      }
+    }
+
+    // ทุกอย่างที่ไม่ได้ระบุไว้ ปิดไว้ก่อน
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
