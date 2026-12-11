@@ -18,5 +18,5 @@ export function PageBody({ children }) {
 }
 
 export function Card({ children, className = "" }) {
-  return <div className={`rounded-[22px] border border-mint-line bg-white p-7 ${className}`}>{children}</div>;
+  return <div className={`rounded-[22px] border border-mint-line bg-white p-5 sm:p-7 ${className}`}>{children}</div>;
 }
