@@ -49,3 +49,33 @@ input[type="checkbox"] {
     animation: none !important;
   }
 }
+
+/* ภาพท่าออกกำลังกาย: สลับจังหวะ a/b */
+@keyframes pose-a {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.pose-a {
+  animation: pose-a 1.6s infinite;
+}
+.pose-b {
+  animation: pose-a 1.6s infinite reverse;
+}
+.pose-still .pose-a,
+.pose-still .pose-b {
+  animation: none;
+}
+.pose-still .pose-b {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pose-b {
+    opacity: 0;
+  }
+}
