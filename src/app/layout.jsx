@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Lora, Noto_Sans_Thai, Noto_Serif_Thai, Raleway } from "next/font/google";
 import "./globals.css";
 
@@ -15,12 +14,12 @@ const notoSerifThai = Noto_Serif_Thai({
   weight: ["500", "600", "700"],
 });
 
-export const metadata: Metadata = {
+export const metadata = {
   title: { default: "กินดี ฟิตดี", template: "%s · กินดี ฟิตดี" },
   description: "วัด BMI เมนูอาหารตามโรคประจำตัว และคอร์สออกกำลังกายพร้อมนาฬิกาจับเวลา",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }) {
   return (
     <html
       lang="th"

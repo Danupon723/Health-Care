@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
 import { Card, PageBody, PageHero } from "@/components/PageHero";
 
-export const metadata: Metadata = { title: "ออกกำลังกาย" };
+export const metadata = { title: "ออกกำลังกาย" };
 
 export default function ExercisePage() {
   return (

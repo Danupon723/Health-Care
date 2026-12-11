@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "เข้าสู่ระบบ" };
+export const metadata = { title: "เข้าสู่ระบบ" };
 
 export default function LoginPage() {
   return (

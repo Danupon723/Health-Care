@@ -9,7 +9,7 @@
 | โฟลเดอร์ | มีอะไร |
 | --- | --- |
 | [`plan/`](plan/) | [แผนเว็บไซต์](plan/website-plan.md) (ฟีเจอร์ทุกหน้า ข้อมูลโรค เมนู ท่าออกกำลังกาย) และ [แผน deploy](plan/deploy-plan.md) ด้วย Firebase + Vercel |
-| [`src/`](src/) | โค้ดเว็บ (Next.js App Router + TypeScript + Tailwind CSS) |
+| [`src/`](src/) | โค้ดเว็บ (React + Next.js App Router เขียนด้วย JavaScript + Tailwind CSS) |
 | [`design/`](design/) | ไฟล์ mockup ทุกหน้า รูปอาหารพร้อมเครดิต แผนผังการเชื่อมหน้า และ design system ([อ่านเพิ่ม](design/README.md)) |
 
 ## รันบนเครื่อง

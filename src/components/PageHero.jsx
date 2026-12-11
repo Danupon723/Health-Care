@@ -1,4 +1,4 @@
-export function PageHero({ title, intro }: { title: string; intro: string }) {
+export function PageHero({ title, intro }) {
   return (
     <section className="bg-brand-strong px-[max(4vw,16px)] pt-10 pb-24 text-[#f3fbf6]">
       <div className="mx-auto max-w-[1200px]">
@@ -9,7 +9,7 @@ export function PageHero({ title, intro }: { title: string; intro: string }) {
   );
 }
 
-export function PageBody({ children }: { children: React.ReactNode }) {
+export function PageBody({ children }) {
   return (
     <main className="-mt-16 flex-1 px-[max(4vw,16px)] pb-12">
       <div className="mx-auto max-w-[1200px]">{children}</div>
@@ -17,6 +17,6 @@ export function PageBody({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function Card({ children, className = "" }) {
   return <div className={`rounded-[22px] border border-mint-line bg-white p-7 ${className}`}>{children}</div>;
 }

@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
 import { Card, PageBody, PageHero } from "@/components/PageHero";
 
-export const metadata: Metadata = { title: "อาหารตามโรค" };
+export const metadata = { title: "อาหารตามโรค" };
 
 export default function FoodPage() {
   return (

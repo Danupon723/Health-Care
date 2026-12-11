@@ -12,7 +12,7 @@ const TABS = [
 
 export function TopNav() {
   const pathname = usePathname();
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <header className="flex flex-wrap items-center gap-4 bg-ink px-[max(4vw,16px)] py-3 text-white">
