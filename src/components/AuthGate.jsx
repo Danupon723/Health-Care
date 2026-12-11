@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
+import { PageSkeleton } from "./PageHero";
 
 /** แสดงเนื้อหาเฉพาะผู้ที่เข้าสู่ระบบแล้ว (adminOnly: เฉพาะแอดมิน) ถ้าไม่ใช่ พาไปหน้าที่เหมาะสม */
 export function AuthGate({ children, adminOnly = false }) {
@@ -16,12 +17,6 @@ export function AuthGate({ children, adminOnly = false }) {
     else if (adminOnly && !user.isAdmin) router.replace("/");
   }, [loading, user, adminOnly, router]);
 
-  if (!allowed) {
-    return (
-      <div role="status" className="flex flex-1 items-center justify-center p-10 text-muted">
-        กำลังโหลด…
-      </div>
-    );
-  }
+  if (!allowed) return <PageSkeleton />;
   return children;
 }
