@@ -1,4 +1,5 @@
 import { Lora, Noto_Sans_Thai, Noto_Serif_Thai, Raleway } from "next/font/google";
+import { AuthProvider } from "@/lib/auth";
 import "./globals.css";
 
 const raleway = Raleway({ variable: "--font-raleway", subsets: ["latin"] });
@@ -25,7 +26,9 @@ export default function RootLayout({ children }) {
       lang="th"
       className={`${raleway.variable} ${lora.variable} ${notoSansThai.variable} ${notoSerifThai.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-mint text-ink">{children}</body>
+      <body className="flex min-h-full flex-col bg-mint text-ink">
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }

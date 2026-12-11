@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "@/lib/auth";
 import { LogoMark } from "./Logo";
 
 const TABS = [
@@ -12,6 +13,15 @@ const TABS = [
 
 export function TopNav() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, signOut } = useAuth();
+  const tabs = user?.isAdmin ? [...TABS, { href: "/admin", label: "จัดการเมนู" }] : TABS;
+  const name = user?.name ?? "";
+
+  async function onSignOut() {
+    await signOut();
+    router.replace("/login");
+  }
   const isActive = (href) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
@@ -24,7 +34,7 @@ export function TopNav() {
         aria-label="เมนูหลัก"
         className="order-3 -mx-1 flex w-full gap-1.5 overflow-x-auto px-1 sm:order-none sm:w-auto sm:flex-1"
       >
-        {TABS.map((tab) => (
+        {tabs.map((tab) => (
           <Link
             key={tab.href}
             href={tab.href}
@@ -37,23 +47,31 @@ export function TopNav() {
           </Link>
         ))}
       </nav>
-      <div className="ml-auto flex items-center gap-2 sm:gap-3">
-        <span className="flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="flex size-[34px] items-center justify-center rounded-full bg-accent font-bold text-black"
-          >
-            ผ
+      {user && (
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <span className="flex items-center gap-2" title={user.email ?? undefined}>
+            {user.photoURL ? (
+              // eslint-disable-next-line @next/next/no-img-element -- รูปโปรไฟล์ Google เป็น URL ภายนอก
+              <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className="size-[34px] rounded-full" />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="flex size-[34px] items-center justify-center rounded-full bg-accent font-bold text-black"
+              >
+                {name.charAt(0).toUpperCase()}
+              </span>
+            )}
+            <span className="hidden max-w-40 truncate sm:inline">{name}</span>
           </span>
-          <span className="hidden sm:inline">ผู้เยี่ยมชม</span>
-        </span>
-        <Link
-          href="/login"
-          className="flex min-h-11 items-center rounded-[10px] border border-[#5f9c84] px-3.5 text-white no-underline hover:bg-white/10"
-        >
-          ออกจากระบบ
-        </Link>
-      </div>
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="flex min-h-11 cursor-pointer items-center rounded-[10px] border border-[#5f9c84] px-3.5 text-white hover:bg-white/10"
+          >
+            ออกจากระบบ
+          </button>
+        </div>
+      )}
     </header>
   );
 }
