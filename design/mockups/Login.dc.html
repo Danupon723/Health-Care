@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>หน้าเข้าสู่ระบบ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Noto+Serif+Thai:wght@500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065F46}
+a,button,select,input[type=checkbox]{cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+:focus-visible{outline:3px solid #059669;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 880px; background: #ECFDF5; font-family: Raleway, 'Noto Sans Thai', sans-serif; font-size: 16px; line-height: 1.55; color: #0F172A; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; min-height: 800px">
+<section style="flex: 1 1 480px; background: #047857; color: #f3fbf6; padding: 56px max(5vw, 24px); display: flex; flex-direction: column; justify-content: center; gap: 28px">
+<div style="display: flex; align-items: center; gap: 12px; font-family: Lora, 'Noto Serif Thai', serif; font-weight: 700; font-size: 26px"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#10B981"></circle><path d="M9 19 Q17 6 25 13 Q20 25 9 19 Z" fill="#047857"></path><circle cx="23" cy="22" r="4" fill="#EA580C"></circle></svg>กินดี ฟิตดี</div>
+<svg role="img" aria-label="จานอาหารสุขภาพและคนออกกำลังกาย" viewBox="0 0 420 300" style="display: block; width: 100%; max-width: 440px; height: auto">
+<circle cx="150" cy="160" r="120" fill="#0f7a59"></circle>
+<ellipse cx="150" cy="250" rx="110" ry="14" fill="#063a2a" opacity="0.5"></ellipse>
+<ellipse cx="150" cy="170" rx="112" ry="62" fill="#ffffff"></ellipse><ellipse cx="150" cy="170" rx="88" ry="46" fill="#f2f6f2"></ellipse>
+<ellipse cx="112" cy="162" rx="44" ry="26" fill="#c79d70"></ellipse><ellipse cx="185" cy="155" rx="38" ry="22" fill="#f2875a"></ellipse>
+<ellipse cx="160" cy="194" rx="40" ry="16" fill="#5fb545"></ellipse><circle cx="196" cy="190" r="10" fill="#e5483b"></circle><circle cx="120" cy="196" r="8" fill="#e5483b"></circle>
+<ellipse cx="100" cy="150" rx="12" ry="5" fill="#ffffff" opacity="0.5"></ellipse>
+<g transform="translate(250 70) scale(0.95)"><polyline points="100,54 82,34 66,16" fill="none" stroke="#10B981" stroke-width="9" stroke-linecap="round"></polyline><polyline points="100,102 86,130 76,157" fill="none" stroke="#10B981" stroke-width="9" stroke-linecap="round"></polyline><line x1="100" y1="54" x2="100" y2="102" stroke="#ffffff" stroke-width="12" stroke-linecap="round"></line><circle cx="100" cy="40" r="11" fill="#ffffff"></circle><polyline points="100,54 118,34 134,16" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"></polyline><polyline points="100,102 114,130 124,157" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"></polyline></g>
+</svg>
+<div><h2 style="margin: 0 0 8px; font-family: Lora, 'Noto Serif Thai', serif; font-size: 36px; line-height: 1.15">กินให้ถูกโรค ขยับให้ถูกส่วน</h2>
+<p style="margin: 0; color: #d4eee0; max-width: 460px">วัดค่า BMI ดูเมนูอาหารตามโรคประจำตัว และออกกำลังกายตามสัดส่วนที่อยากกระชับ ในที่เดียว</p></div>
+</section>
+<section style="flex: 1 1 480px; padding: 56px max(5vw, 24px); display: flex; align-items: center; justify-content: center; background: #ffffff">
+<form style="width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 18px">
+<div role="tablist" style="display: flex; background: #ECFDF5; padding: 4px; border-radius: 14px">
+<button type="button" role="tab" aria-selected="true" style="flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: #ffffff; font: 600 16px Raleway, 'Noto Sans Thai', sans-serif; color: #065F46; box-shadow: 0 1px 3px #0000001a">เข้าสู่ระบบ</button>
+<button type="button" role="tab" aria-selected="false" style="flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: transparent; font: 600 16px Raleway, 'Noto Sans Thai', sans-serif; color: #475569">สมัครสมาชิก</button>
+</div>
+<h1 style="margin: 4px 0 0; font-family: Lora, 'Noto Serif Thai', serif; font-size: 34px; line-height: 1.1">ยินดีต้อนรับกลับมา</h1>
+<p style="margin: -8px 0 0; color: #475569">เข้าสู่ระบบเพื่อดูประวัติ BMI และคอร์สออกกำลังกายของคุณ</p>
+<div><label for="em" style="display: block; font-weight: 600; margin-bottom: 6px">อีเมล</label><input id="em" type="email" value="mali@example.com" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; font-size: 16px; font-family: inherit; border: 1.5px solid #94A3B8; border-radius: 12px; background: #ffffff; color: #0F172A"></div>
+<div><label for="pw" style="display: block; font-weight: 600; margin-bottom: 6px">รหัสผ่าน</label><input id="pw" type="password" value="password" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; font-size: 16px; font-family: inherit; border: 1.5px solid #94A3B8; border-radius: 12px; background: #ffffff; color: #0F172A"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 15px"><label style="display: flex; align-items: center; gap: 8px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #047857">จดจำฉันไว้</label><a href="#">ลืมรหัสผ่าน?</a></div>
+<a href="Bmi.dc.html" style="min-height: 52px; display: flex; align-items: center; justify-content: center; background: #047857; color: #ffffff; border-radius: 14px; text-decoration: none; font-family: Lora, 'Noto Serif Thai', serif; font-weight: 600; font-size: 18px">เข้าสู่ระบบ</a>
+<div style="display: flex; align-items: center; gap: 12px; color: #8a9b93; font-size: 14px"><span style="flex: 1; height: 1px; background: #E1F2ED"></span>หรือ<span style="flex: 1; height: 1px; background: #E1F2ED"></span></div>
+<a href="Bmi.dc.html" aria-label="เข้าสู่ระบบด้วยบัญชี Google" style="min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 12px; background: #ffffff; border: 1.5px solid #c9d6cf; color: #0F172A; border-radius: 14px; text-decoration: none; font-weight: 600"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>เข้าสู่ระบบด้วย Google</a>
+<a href="Bmi.dc.html" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #047857; color: #047857; border-radius: 14px; text-decoration: none; font-weight: 600">ทดลองใช้โดยไม่สมัคร</a>
+<p style="margin: 0; text-align: center; color: #475569">ยังไม่มีบัญชี? <a href="Bmi.dc.html" style="font-weight: 600">สมัครสมาชิกฟรี</a></p>
+<p style="margin: 0; text-align: center; font-size: 15px"><a href="Admin.dc.html">สำหรับแอดมิน: เข้าหน้าจัดการเมนู</a></p>
+</form>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

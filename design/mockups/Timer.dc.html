@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>นาฬิกาจับเวลา</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Noto+Serif+Thai:wght@500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#047857}a:hover{color:#065F46}
+a,button,select,input[type=checkbox]{cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+:focus-visible{outline:3px solid #059669;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 900px; background: #ECFDF5; font-family: Raleway, 'Noto Sans Thai', sans-serif; font-size: 16px; line-height: 1.55; color: #0F172A; display: flex; flex-direction: column">
+<div style="flex: 1; background: #3d4a44; padding: 40px max(4vw, 16px); display: flex; justify-content: center; align-items: flex-start">
+<div role="dialog" aria-label="นาฬิกาจับเวลาคอร์ส" style="width: 100%; max-width: 1100px; background: #0a2a20; color: #ffffff; border-radius: 28px; padding: 26px 28px; box-shadow: 0 24px 60px #00000066; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><div><div style="color: #a9c9bb; font-size: 15px">คอร์สลดพุงและเอว · รอบ 1 จาก 3</div><div style="font-family: Lora, 'Noto Serif Thai', serif; font-weight: 600; font-size: 20px">ท่าที่ 3 จาก 10</div></div>
+<a href="Exercise.dc.html" style="min-height: 52px; padding: 0 20px; border-radius: 14px; font: 600 17px Raleway, 'Noto Sans Thai', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid #4f7a6a; color: #ffffff; text-decoration: none">จบ / ปิด</a></div>
+<div role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="height: 10px; background: #1d3a30; border-radius: 999px; overflow: hidden"><div style="width: 25%; height: 100%; background: #10B981"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 3 1 560px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="flex: 1 1 300px; background: #eef7f1; border-radius: 22px; overflow: hidden"><svg role="img" aria-label="ภาพท่า" viewBox="0 0 200 170" width="200" height="170" style="display: block; width: 100%; height: auto"><rect x="0" y="0" width="200" height="170" fill="#eef7f1"></rect><rect x="20" y="158" width="170" height="6" rx="3" fill="#cfe3d6"></rect><polyline points="134,128 138,110 148,120" fill="none" stroke="#8cc9a9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="92,150 74,127 57,156" fill="none" stroke="#8cc9a9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="57,156 47,160" fill="none" stroke="#8cc9a9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="134,128 92,150" fill="none" stroke="#EA580C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="146" cy="118" r="11" fill="#047857"></circle><polyline points="134,128 140,108 150,118" fill="none" stroke="#047857" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="92,150 72,128 54,156" fill="none" stroke="#047857" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></polyline><polyline points="54,156 44,160" fill="none" stroke="#047857" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="background: #EA580C; color: #000000; padding: 4px 16px; border-radius: 999px; font-weight: 700">ออกแรง</span>
+<svg role="img" aria-label="เหลือ 28 วินาที" viewBox="0 0 240 240" style="display: block; width: 100%; max-width: 300px; height: auto"><circle cx="120" cy="120" r="96" fill="none" stroke="#1d3a30" stroke-width="18"></circle><circle cx="120" cy="120" r="96" fill="none" stroke="#10B981" stroke-width="18" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="181.0" transform="rotate(-90 120 120)"></circle><text x="120" y="132" text-anchor="middle" font-family="Lora, 'Noto Serif Thai', serif" font-weight="700" font-size="64" fill="#ffffff">28</text><text x="120" y="162" text-anchor="middle" font-size="15" fill="#a9c9bb">วินาที</text></svg>
+<h1 style="margin: 0; font-family: Lora, 'Noto Serif Thai', serif; font-size: 36px; line-height: 1.1">ครันช์</h1>
+<p style="margin: 0; color: #d4eee0; max-width: 300px">ยกไหล่ขึ้นด้วยแรงหน้าท้อง หายใจออกตอนยก อย่าดึงคอ</p>
+</div>
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<button type="button" style="min-height: 52px; padding: 0 20px; border-radius: 14px; font: 600 17px Raleway, 'Noto Sans Thai', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid #4f7a6a; background: transparent; color: #ffffff">ย้อน</button>
+<button type="button" style="min-height: 52px; padding: 0 20px; border-radius: 14px; font: 600 17px Raleway, 'Noto Sans Thai', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: #10B981; color: #0F172A; min-width: 200px">หยุดชั่วคราว</button>
+<button type="button" style="min-height: 52px; padding: 0 20px; border-radius: 14px; font: 600 17px Raleway, 'Noto Sans Thai', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid #4f7a6a; background: transparent; color: #ffffff">ข้าม</button>
+<button type="button" style="min-height: 52px; padding: 0 20px; border-radius: 14px; font: 600 17px Raleway, 'Noto Sans Thai', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid #4f7a6a; background: transparent; color: #ffffff">เริ่มใหม่</button>
+</div>
+</div>
+<aside style="flex: 1 1 240px; background: #0f3a2c; border-radius: 20px; padding: 16px"><div style="color: #a9c9bb; font-size: 14px; margin-bottom: 4px">ถัดไป (พัก 15 วิ ก่อน)</div><div style="font-family: Lora, 'Noto Serif Thai', serif; font-weight: 600; font-size: 20px; margin-bottom: 12px">นอนยกขา</div><ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 15px"><li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: #7f9e92; text-decoration: line-through"><span style="width: 24px; text-align: right">1</span>วอร์มอัพ</li><li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: #7f9e92; text-decoration: line-through"><span style="width: 24px; text-align: right">2</span>วอร์มอัพ</li><li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #10B981; color: #0F172A; font-weight: 700"><span style="width: 24px; text-align: right">3</span>ครันช์</li><li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: #d4eee0"><span style="width: 24px; text-align: right">4</span>นอนยกขา</li><li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: #d4eee0"><span style="width: 24px; text-align: right">5</span>แพลงก์</li><li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: #d4eee0"><span style="width: 24px; text-align: right">6</span>เมาน์เทนไคลม์เบอร์</li><li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: #d4eee0"><span style="width: 24px; text-align: right">7</span>แพลงก์ด้านข้าง</li><li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: #d4eee0"><span style="width: 24px; text-align: right">8</span>รัสเซียนทวิสต์</li><li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: #d4eee0"><span style="width: 24px; text-align: right">9</span>ยืนเอียงตัว</li><li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: #d4eee0"><span style="width: 24px; text-align: right">10</span>ปั่นจักรยานอากาศ</li></ol></aside>
+</div>
+<p style="margin: 0; color: #a9c9bb; font-size: 14px; text-align: center">มีเสียงบี๊บเตือนตอน 3, 2, 1 วินาทีสุดท้ายของทุกช่วง</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
