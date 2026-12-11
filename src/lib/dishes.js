@@ -60,9 +60,12 @@ export async function listAllDishes() {
 /** นำเมนูเริ่มต้นทั้งหมดเข้า Firestore (ครั้งแรกครั้งเดียว) */
 export async function importSeedDishes() {
   const db = getDb();
-  const batch = writeBatch(db);
-  for (const d of SEED) batch.set(doc(db, "dishes", d.id), { ...d, updatedAt: serverTimestamp() });
-  await batch.commit();
+  // แบ่งเป็นชุดละ 10 เพราะกฎความปลอดภัยเช็กสิทธิ์แอดมินทุกรายการ (จำกัด 20 ครั้งต่อคำขอ)
+  for (let i = 0; i < SEED.length; i += 10) {
+    const batch = writeBatch(db);
+    for (const d of SEED.slice(i, i + 10)) batch.set(doc(db, "dishes", d.id), { ...d, updatedAt: serverTimestamp() });
+    await batch.commit();
+  }
 }
 
 export async function saveDish(dish) {
