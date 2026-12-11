@@ -1,4 +1,6 @@
-import { Card, PageBody, PageHero } from "@/components/PageHero";
+import { Suspense } from "react";
+import { PageBody, PageHero } from "@/components/PageHero";
+import { FoodBrowser } from "./FoodBrowser";
 
 export const metadata = { title: "อาหารตามโรค" };
 
@@ -7,10 +9,12 @@ export default function FoodPage() {
     <>
       <PageHero
         title="อาหารตามโรคประจำตัว"
-        intro="เลือกโรคหรือเป้าหมาย แล้วดูเมนูที่เหมาะ พร้อมปริมาณเครื่องปรุงเป็นช้อนชา ช้อนโต๊ะ"
+        intro="เลือกโรคหรือเป้าหมายของคุณ แล้วดูเมนูที่เหมาะ ทุกจานบอกปริมาณเครื่องปรุงเป็นช้อนชา ช้อนโต๊ะ"
       />
       <PageBody>
-        <Card>หน้าอาหารตามโรคจะมาในขั้นที่ 4</Card>
+        <Suspense fallback={<p className="rounded-[22px] bg-white p-6 text-muted">กำลังโหลดเมนู…</p>}>
+          <FoodBrowser />
+        </Suspense>
       </PageBody>
     </>
   );
