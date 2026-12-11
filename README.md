@@ -33,7 +33,9 @@ npm run dev
 | [`firestore.rules`](firestore.rules) | ทุกคนอ่านได้เฉพาะเมนูที่เผยแพร่แล้ว, แอดมินแก้เมนูได้, ข้อมูล BMI และประวัติออกกำลังกายเจ้าของบัญชีเท่านั้นที่เห็น |
 | [`storage.rules`](storage.rules) | ทุกคนดูรูปเมนูได้, แอดมินเท่านั้นที่อัปโหลดได้ (รูปไม่เกิน 5 MB) |
 | [`firebase.json`](firebase.json) | ให้ `firebase deploy --only firestore:rules,storage` รู้ว่าใช้ไฟล์ไหน |
-| [`scripts/set-admin.mjs`](scripts/set-admin.mjs) | ตั้งสิทธิ์แอดมินให้บัญชี (รันบนเครื่องตัวเองด้วย service account key ห้าม commit key) |
+| [`scripts/set-admin.mjs`](scripts/set-admin.mjs) | อีกทางเลือกในการตั้งแอดมินด้วย custom claim (รันบนเครื่องตัวเองด้วย service account key ห้าม commit key) |
+
+**ตั้งแอดมินแบบง่าย:** เข้าเว็บด้วยบัญชีที่จะเป็นแอดมินหนึ่งครั้ง, คัดลอก User UID จาก Firebase console > Authentication > Users, แล้วไปที่ Firestore > Start collection ชื่อ `admins` ใช้ UID นั้นเป็น Document ID (ใส่ฟิลด์อะไรก็ได้ เช่น `note: "owner"`) จากนั้นออกจากระบบแล้วเข้าใหม่
 
 หลังตั้ง Firebase เสร็จ ให้แอดมินเข้าหน้า "จัดการเมนู" แล้วกด "นำเข้าเมนูเริ่มต้น" เพื่อใส่ 40 เมนูลงฐานข้อมูล
 

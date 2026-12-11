@@ -17,22 +17,36 @@ import {
   signOut as fbSignOut,
   updateProfile,
 } from "firebase/auth";
-import { doc, serverTimestamp, setDoc } from "firebase/firestore";
+import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { getDb, getFirebaseAuth, isFirebaseConfigured } from "./firebase";
 import { demoCurrentUser, demoGoogle, demoGuest, demoSignIn, demoSignOut, demoSignUp } from "./demoAuth";
 
 const AuthContext = createContext(null);
 
+// แอดมิน = มี custom claim admin: true หรือมีเอกสาร admins/{uid} ใน Firestore
+// (เอกสารนี้สร้างเองใน Firebase console ได้ ไม่ต้องใช้ service account)
+async function checkAdmin(fbUser, token) {
+  if (token.claims.admin === true) return true;
+  if (fbUser.isAnonymous) return false;
+  try {
+    const snap = await getDoc(doc(getDb(), "admins", fbUser.uid));
+    return snap.exists();
+  } catch {
+    return false;
+  }
+}
+
 async function toAppUser(fbUser) {
   if (!fbUser) return null;
   const token = await fbUser.getIdTokenResult();
+  const isAdmin = await checkAdmin(fbUser, token);
   return {
     uid: fbUser.uid,
     name: fbUser.displayName || (fbUser.isAnonymous ? "ผู้เยี่ยมชม" : fbUser.email?.split("@")[0]),
     email: fbUser.email,
     photoURL: fbUser.photoURL,
     isGuest: fbUser.isAnonymous,
-    isAdmin: token.claims.admin === true,
+    isAdmin,
     provider: fbUser.providerData[0]?.providerId ?? "anonymous",
   };
 }
