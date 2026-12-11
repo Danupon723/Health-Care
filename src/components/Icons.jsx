@@ -94,3 +94,9 @@ export const IconHistory = (p) => (
     <path d="M12 7v5l3 2" />
   </Svg>
 );
+
+export const IconX = (p) => (
+  <Svg size={20} {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Svg>
+);

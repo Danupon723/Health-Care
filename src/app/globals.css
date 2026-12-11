@@ -162,3 +162,16 @@ a.press:active {
   background: #a7f3d0;
   color: var(--color-ink);
 }
+
+/* หน้าต่างสูตรอาหาร/คอร์ส: เด้งขึ้นนุ่มๆ */
+dialog.dialog-pop[open] {
+  animation: rise 0.3s ease both;
+}
+dialog.dialog-pop[open]::backdrop {
+  animation: fade 0.3s ease both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
