@@ -100,3 +100,30 @@ export const IconX = (p) => (
     <path d="M6 6l12 12M18 6 6 18" />
   </Svg>
 );
+
+export const IconPlay = (p) => (
+  <Svg {...p}>
+    <path d="M7 4.5v15l12.5-7.5Z" fill="currentColor" />
+  </Svg>
+);
+
+export const IconClock = (p) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </Svg>
+);
+
+export const IconFlame = (p) => (
+  <Svg {...p}>
+    <path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5Z" />
+  </Svg>
+);
+
+export const IconTrophy = (p) => (
+  <Svg {...p}>
+    <path d="M8 4h8v5a4 4 0 0 1-8 0Z" />
+    <path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4" />
+    <path d="M12 13v4M8 20h8M9.5 17h5" />
+  </Svg>
+);
