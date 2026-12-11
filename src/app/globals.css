@@ -26,10 +26,8 @@ body {
   line-height: 1.55;
 }
 
-a,
-button,
 select,
-input[type="checkbox"] {
+input {
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
@@ -76,6 +74,104 @@ input[type="checkbox"] {
 }
 @media (prefers-reduced-motion: reduce) {
   .pose-b {
+    opacity: 0;
+  }
+}
+
+/* ---------- การเคลื่อนไหวเล็กๆ ---------- */
+button:not(:disabled),
+a {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+button:not(:disabled):active,
+a.press:active {
+  transform: scale(0.97);
+}
+
+/* การ์ดที่กดได้: ยกขึ้นเล็กน้อยตอนชี้ (ไม่ใช้เงา ตามดีไซน์แบบ flat) */
+.lift {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-brand-soft);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: rise 0.45s ease both;
+}
+.animate-rise-late {
+  animation: rise 0.5s 0.08s ease both;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop 0.35s ease both;
+}
+
+/* โครงระหว่างโหลด */
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #e6f5ee 25%, #f4fbf8 50%, #e6f5ee 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skeleton-dark {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.1) 25%, rgb(255 255 255 / 0.2) 50%, rgb(255 255 255 / 0.1) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+::selection {
+  background: #a7f3d0;
+  color: var(--color-ink);
+}
+
+/* หน้าต่างสูตรอาหาร/คอร์ส: เด้งขึ้นนุ่มๆ */
+dialog.dialog-pop[open] {
+  animation: rise 0.3s ease both;
+}
+dialog.dialog-pop[open]::backdrop {
+  animation: fade 0.3s ease both;
+}
+@keyframes fade {
+  from {
     opacity: 0;
   }
 }

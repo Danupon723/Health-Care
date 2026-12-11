@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { authErrorMessage, useAuth } from "@/lib/auth";
-import { Field } from "@/components/Field";
+import { Field, Spinner } from "@/components/Field";
 import { GoogleIcon } from "@/components/Illustrations";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -70,7 +70,7 @@ export function LoginForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex w-full max-w-[420px] flex-col gap-[18px]">
+    <form onSubmit={onSubmit} noValidate className="animate-rise flex w-full max-w-[420px] flex-col gap-[18px]">
       <div role="tablist" aria-label="เลือกการเข้าใช้" className="flex rounded-[14px] bg-mint p-1">
         {[
           ["login", "เข้าสู่ระบบ"],
@@ -110,9 +110,9 @@ export function LoginForm() {
       )}
 
       {mode === "signup" && (
-        <Field id="name" label="ชื่อเล่น" autoComplete="nickname" value={form.name} onChange={set("name")} error={errors.name} />
+        <Field id="name" label="ชื่อเล่น" autoComplete="nickname" placeholder="ให้เราเรียกคุณว่าอะไรดี" value={form.name} onChange={set("name")} error={errors.name} />
       )}
-      <Field id="email" label="อีเมล" type="email" autoComplete="email" value={form.email} onChange={set("email")} error={errors.email} />
+      <Field id="email" label="อีเมล" type="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={set("email")} error={errors.email} />
       <Field
         id="password"
         label="รหัสผ่าน"
@@ -121,6 +121,7 @@ export function LoginForm() {
         value={form.password}
         onChange={set("password")}
         error={errors.password}
+        hint={mode === "signup" ? "อย่างน้อย 6 ตัวอักษร" : undefined}
       />
       {mode === "signup" && (
         <Field
@@ -155,9 +156,10 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={busy}
-        className="min-h-[52px] cursor-pointer rounded-[14px] bg-brand-strong font-serif text-lg font-semibold text-white hover:bg-brand-deep disabled:opacity-60"
+        className="flex min-h-[54px] cursor-pointer items-center justify-center gap-2.5 rounded-[14px] bg-brand-strong font-serif text-lg font-semibold text-white hover:bg-brand-deep disabled:cursor-wait disabled:opacity-70"
       >
-        {mode === "login" ? "เข้าสู่ระบบ" : "สมัครสมาชิก"}
+        {busy && <Spinner />}
+        {busy ? "กำลังดำเนินการ…" : mode === "login" ? "เข้าสู่ระบบ" : "สร้างบัญชีฟรี"}
       </button>
 
       <div className="flex items-center gap-3 text-sm text-muted">
@@ -181,7 +183,7 @@ export function LoginForm() {
         onClick={() => run(signInAsGuest)}
         className="min-h-[52px] cursor-pointer rounded-[14px] border-[1.5px] border-brand-strong font-semibold text-brand-strong hover:bg-mint disabled:opacity-60"
       >
-        ทดลองใช้โดยไม่สมัคร
+        ลองใช้ก่อน ไม่ต้องสมัคร
       </button>
 
       <p className="text-center text-muted">
@@ -194,7 +196,6 @@ export function LoginForm() {
           {mode === "login" ? "สมัครสมาชิกฟรี" : "เข้าสู่ระบบ"}
         </button>
       </p>
-      <p className="text-center text-[15px] text-muted">แอดมินเข้าสู่ระบบด้วยบัญชีแอดมิน แล้วจะเห็นแท็บ &ldquo;จัดการเมนู&rdquo;</p>
     </form>
   );
 }

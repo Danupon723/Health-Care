@@ -8,6 +8,7 @@ export default function ExercisePage() {
   return (
     <>
       <PageHero
+        eyebrow="26 ท่า · 7 ส่วนของร่างกาย"
         title="ออกกำลังกายตามสัดส่วน"
         intro="เลือกส่วนที่อยากกระชับ เลือกระดับ แล้วกดเริ่ม ระบบจัดคอร์สและจับเวลาให้ทีละท่า"
       />

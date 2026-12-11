@@ -149,7 +149,7 @@ export function CourseTimer({ course, onFinish, onClose }) {
         e.preventDefault();
         onClose();
       }}
-      className="m-auto max-h-[96dvh] w-[min(1100px,96vw)] overflow-y-auto rounded-[22px] bg-white p-0 text-ink backdrop:bg-ink/70"
+      className="dialog-pop m-auto max-h-[96dvh] w-[min(1100px,96vw)] overflow-y-auto rounded-[24px] bg-white p-0 text-ink backdrop:bg-ink/70 backdrop:backdrop-blur-sm"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mint-line px-5 py-4 sm:px-7">
         <div>
