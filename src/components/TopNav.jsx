@@ -26,9 +26,11 @@ export function TopNav() {
 
   return (
     <header className="flex flex-wrap items-center gap-4 bg-ink px-[max(4vw,16px)] py-3 text-white">
-      <Link href="/" className="flex items-center gap-2.5 font-serif text-[22px] font-bold text-white no-underline">
-        <LogoMark />
-        กินดี ฟิตดี
+      <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 font-serif text-[15px] leading-snug font-bold text-white no-underline sm:max-w-[17rem] sm:flex-none sm:text-lg">
+        <span className="shrink-0">
+          <LogoMark />
+        </span>
+        เว็บไซต์แนะนำการดูแลสุขภาพและโภชนาการ
       </Link>
       <nav
         aria-label="เมนูหลัก"
@@ -48,7 +50,7 @@ export function TopNav() {
         ))}
       </nav>
       {user && (
-        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           <span className="flex items-center gap-2" title={user.email ?? undefined}>
             {user.photoURL ? (
               // eslint-disable-next-line @next/next/no-img-element -- รูปโปรไฟล์ Google เป็น URL ภายนอก
@@ -66,7 +68,7 @@ export function TopNav() {
           <button
             type="button"
             onClick={onSignOut}
-            className="flex min-h-11 cursor-pointer items-center rounded-[10px] border border-[#5f9c84] px-3.5 text-white hover:bg-white/10"
+            className="flex min-h-11 cursor-pointer items-center rounded-[10px] border border-[#5f9c84] px-2.5 text-[15px] text-white hover:bg-white/10 sm:px-3.5 sm:text-base"
           >
             ออกจากระบบ
           </button>

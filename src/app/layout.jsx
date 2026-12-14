@@ -16,7 +16,7 @@ const notoSerifThai = Noto_Serif_Thai({
 });
 
 export const metadata = {
-  title: { default: "กินดี ฟิตดี", template: "%s · กินดี ฟิตดี" },
+  title: { default: "เว็บไซต์แนะนำการดูแลสุขภาพและโภชนาการ", template: "%s · เว็บไซต์แนะนำการดูแลสุขภาพและโภชนาการ" },
   description: "วัด BMI เมนูอาหารตามโรคประจำตัว และคอร์สออกกำลังกายพร้อมนาฬิกาจับเวลา",
 };
 
